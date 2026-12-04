@@ -1,0 +1,24 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /reviews/{reviewId} {
+      // Everyone can read reviews
+      allow read: if true;
+
+      // Anyone can submit a valid review (1-5 stars, short name & optional text)
+      allow create: if request.resource.data.keys().hasOnly(['name', 'rating', 'text', 'createdAt'])
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 1
+        && request.resource.data.name.size() <= 40
+        && request.resource.data.text is string
+        && request.resource.data.text.size() <= 300
+        && request.resource.data.createdAt is timestamp;
+
+      // Prevent public editing or deleting of submitted reviews
+      allow update, delete: if false;
+    }
+  }
+}
