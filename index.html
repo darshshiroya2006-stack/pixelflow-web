@@ -141,29 +141,43 @@
       </div>
 
       <!-- Rate This App Box -->
-      <div class="rate-box">
-        <div class="rate-box-head">
-          <div>
-            <h3>Rate this app</h3>
-            <p id="rateHint">Tell others what you think about PixelFlow</p>
+      <div class="rate-box" id="rateBox">
+        <div id="ratePromptWrap">
+          <div class="rate-box-head">
+            <div>
+              <h3>Rate this app</h3>
+              <p id="rateHint">Tell others what you think about PixelFlow</p>
+            </div>
+            <div class="star-picker" id="starPicker" role="radiogroup" aria-label="Rate PixelFlow from 1 to 5 stars">
+              <button type="button" class="star-btn" data-star="1" aria-label="1 star">&#9733;</button>
+              <button type="button" class="star-btn" data-star="2" aria-label="2 stars">&#9733;</button>
+              <button type="button" class="star-btn" data-star="3" aria-label="3 stars">&#9733;</button>
+              <button type="button" class="star-btn" data-star="4" aria-label="4 stars">&#9733;</button>
+              <button type="button" class="star-btn" data-star="5" aria-label="5 stars">&#9733;</button>
+            </div>
           </div>
-          <div class="star-picker" id="starPicker" role="radiogroup" aria-label="Rate PixelFlow from 1 to 5 stars">
-            <button type="button" class="star-btn" data-star="1" aria-label="1 star">&#9733;</button>
-            <button type="button" class="star-btn" data-star="2" aria-label="2 stars">&#9733;</button>
-            <button type="button" class="star-btn" data-star="3" aria-label="3 stars">&#9733;</button>
-            <button type="button" class="star-btn" data-star="4" aria-label="4 stars">&#9733;</button>
-            <button type="button" class="star-btn" data-star="5" aria-label="5 stars">&#9733;</button>
-          </div>
+
+          <form class="review-form" id="reviewForm" hidden>
+            <input type="text" id="reviewerName" class="review-input" maxlength="40" placeholder="Your name (optional)" aria-label="Your name" />
+            <textarea id="reviewText" class="review-textarea" rows="3" maxlength="300" placeholder="Describe your experience (optional)..." aria-label="Write a short review"></textarea>
+            <div class="review-form-actions">
+              <button type="button" class="btn-ghost" id="cancelReview">Cancel</button>
+              <button type="submit" class="btn-submit-review" id="submitReviewBtn">Post Review</button>
+            </div>
+          </form>
         </div>
 
-        <form class="review-form" id="reviewForm" hidden>
-          <input type="text" id="reviewerName" class="review-input" maxlength="40" placeholder="Your name (optional)" aria-label="Your name" />
-          <textarea id="reviewText" class="review-textarea" rows="3" maxlength="300" placeholder="Describe your experience (optional)..." aria-label="Write a short review"></textarea>
-          <div class="review-form-actions">
-            <button type="button" class="btn-ghost" id="cancelReview">Cancel</button>
-            <button type="submit" class="btn-submit-review" id="submitReviewBtn">Post Review</button>
+        <div class="rated-done" id="ratedDoneWrap" hidden>
+          <div class="rated-done-top">
+            <div class="rated-badge">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Your review</span>
+            </div>
+            <span class="rated-stars" id="myRatedStars" aria-label="Your rating"></span>
           </div>
-        </form>
+          <p class="rated-thanks">Thanks for rating PixelFlow! Your review has been published.</p>
+          <p class="rated-quote" id="myRatedText" hidden></p>
+        </div>
       </div>
 
       <!-- Rating Summary + Bars -->

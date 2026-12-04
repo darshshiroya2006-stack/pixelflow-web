@@ -587,8 +587,57 @@ button {
   gap: 10px;
 }
 
-.review-form[hidden] {
+.review-form[hidden],
+#ratePromptWrap[hidden],
+.rated-done[hidden],
+.rated-quote[hidden] {
   display: none;
+}
+
+.rated-done {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rated-done-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rated-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #0f766e;
+  background: rgba(16, 185, 129, 0.12);
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+
+.rated-stars {
+  color: #f59e0b;
+  font-size: 1.05rem;
+  letter-spacing: 2px;
+}
+
+.rated-thanks {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.rated-quote {
+  font-size: 0.84rem;
+  color: var(--text-soft);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
 }
 
 .review-input,

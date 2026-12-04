@@ -69,6 +69,7 @@
      3. Play Store Cloud Reviews (Firebase Firestore REST API)
      ========================================================= */
   const LOCAL_FALLBACK_KEY = 'pixelflow-reviews-v1';
+  const USER_REVIEW_KEY = 'pixelflow-user-review-v1';
   const INITIAL_VISIBLE = 4;
   const STAR_LABELS = {
     1: 'Needs improvement',
@@ -87,6 +88,10 @@
   );
 
   const starBtns = Array.from(document.querySelectorAll('.star-btn'));
+  const ratePromptWrap = document.getElementById('ratePromptWrap');
+  const ratedDoneWrap = document.getElementById('ratedDoneWrap');
+  const myRatedStars = document.getElementById('myRatedStars');
+  const myRatedText = document.getElementById('myRatedText');
   const rateHint = document.getElementById('rateHint');
   const reviewForm = document.getElementById('reviewForm');
   const reviewerName = document.getElementById('reviewerName');
@@ -332,7 +337,44 @@
     }
   }
 
+  function getUserReview() {
+    try {
+      const raw = localStorage.getItem(USER_REVIEW_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function saveUserReview(review) {
+    try {
+      localStorage.setItem(USER_REVIEW_KEY, JSON.stringify(review));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }
+
+  function syncRatedLockUI() {
+    const mine = getUserReview();
+    if (!ratePromptWrap || !ratedDoneWrap) return;
+
+    if (mine && mine.rating) {
+      ratePromptWrap.hidden = true;
+      ratedDoneWrap.hidden = false;
+      if (myRatedStars) myRatedStars.textContent = starsString(mine.rating);
+      if (myRatedText) {
+        const cleanText = (mine.text || '').trim();
+        myRatedText.textContent = cleanText ? `"${cleanText}" — ${mine.name || 'Android User'}` : '';
+        myRatedText.hidden = !cleanText;
+      }
+    } else {
+      ratePromptWrap.hidden = false;
+      ratedDoneWrap.hidden = true;
+    }
+  }
+
   async function initReviews() {
+    syncRatedLockUI();
     if (!isFirebaseConfigured) {
       if (ratingSyncBadge) ratingSyncBadge.textContent = 'Add Firebase keys in firebase-config.js';
       allReviews = loadLocalFallback();
@@ -402,7 +444,7 @@
 
   reviewForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (!selectedRating) return;
+    if (!selectedRating || getUserReview()) return;
 
     const payload = {
       rating: selectedRating,
@@ -414,7 +456,9 @@
     if (!isFirebaseConfigured) {
       allReviews.unshift({ id: Date.now().toString(36), ...payload });
       saveLocalFallback(allReviews);
+      saveUserReview(payload);
       resetForm();
+      syncRatedLockUI();
       renderUI();
       showToast('Saved locally — paste Firebase keys in firebase-config.js to publish globally');
       return;
@@ -427,8 +471,10 @@
 
     try {
       await createCloudReview(payload);
+      saveUserReview(payload);
       allReviews = await fetchCloudReviews();
       resetForm();
+      syncRatedLockUI();
       activeFilter = 'all';
       if (reviewFilters) {
         reviewFilters.querySelectorAll('.cat-pill').forEach((c) => {
