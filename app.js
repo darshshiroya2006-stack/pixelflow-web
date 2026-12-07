@@ -519,3 +519,22 @@
   window.addEventListener('hashchange', focusRatingsFromDeepLink);
   initReviews().then(focusRatingsFromDeepLink);
 })();
+async function loadApkDownloadCount() {
+  const counterEl = document.getElementById("download-count");
+  if (!counterEl) return;
+
+  try {
+    const res = await fetch(
+      "https://api.github.com/repos/darshshiroya2006-stack/pixelflow-wallpapers/releases/tags/v1.0.1"
+    );
+    const data = await res.json();
+    const apkAsset = data.assets?.find((a) => a.name === "app-release.apk");
+    if (apkAsset) {
+      counterEl.textContent = apkAsset.download_count.toLocaleString();
+    }
+  } catch (err) {
+    console.error("Failed to load download count:", err);
+  }
+}
+
+loadApkDownloadCount();
